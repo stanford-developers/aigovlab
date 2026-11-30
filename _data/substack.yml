@@ -3,8 +3,26 @@
 #
 #   ruby script/update-substack.rb
 #
-# Last fetched 2026-11-03.
+# Last fetched 2026-11-30.
 ---
+- title: Privacy is about context, not secrets.
+  url: https://aigovlab.substack.com/p/privacy-is-about-context-not-secrets
+  date: '2026-11-30'
+  summary: 'Adapted from Stanford CS283: Governing AI | Week Four, Fall 2026'
+  author: Rob Reich and AI Governance Lab
+  image: "/assets/img/substack/privacy-is-about-context-not-secrets.jpg"
+- title: 'Thanksgiving Survival Guide: AI Edition'
+  url: https://aigovlab.substack.com/p/thanksgiving-survival-guide-ai-edition
+  date: '2026-11-25'
+  summary: Dealing with AI Dread
+  author: Rob Reich
+  image: "/assets/img/substack/thanksgiving-survival-guide-ai-edition.jpg"
+- title: 'AI & Fairness: Does AI Encode or Amplify Bias?'
+  url: https://aigovlab.substack.com/p/ai-and-fairness-does-ai-encode-or
+  date: '2026-11-24'
+  summary: 'Adapted from Stanford CS283: Governing AI | Week Three, Fall 2026'
+  author: Rob Reich and AI Governance Lab
+  image: "/assets/img/substack/ai-and-fairness-does-ai-encode-or.png"
 - title: 'AI Evaluations: You Can’t Easily Govern What You Can’t Easily Assess'
   url: https://ankareuel.substack.com/p/ai-evaluations-you-cant-easily-govern
   date: '2026-10-14'
@@ -17,22 +35,3 @@
   summary: 'Adapted from Stanford CS283: Governing AI | Week Two, Fall 2026'
   author: Anka Reuel and Rob Reich
   image: "/assets/img/substack/ai-agents-and-new-governance-challenges.jpg"
-- title: 'Technical Foundations: The Three Phases of AI Development'
-  url: https://ankareuel.substack.com/p/technical-foundations-the-three-phases
-  date: '2026-10-06'
-  summary: 'Adapted from Stanford CS283: Governing AI | Week Two, Fall 2026'
-  author: Anka Reuel and Rob Reich
-  image: "/assets/img/substack/technical-foundations-the-three-phases.jpg"
-- title: What is AI Governance & Why Is It So Hard?
-  url: https://aigovlab.substack.com/p/what-is-ai-governance-and-why-is
-  date: '2026-10-01'
-  summary: 'Adapted from Stanford CS283: Governing AI | Week One, Fall 2026'
-  author: Rob Reich, Nate Persily, and Anka Reuel
-  image: "/assets/img/substack/what-is-ai-governance-and-why-is.jpg"
-- title: 'AI for Social Good: Beyond Pilot Projects and PR'
-  url: https://aigovlab.substack.com/p/ai-for-social-good-beyond-pilot-projects
-  date: '2026-09-15'
-  summary: Findings from a draft study on AI4SG partnerships between frontier AI labs
-    and nonprofit organizations
-  author: Rob Reich
-  image: "/assets/img/substack/ai-for-social-good-beyond-pilot-projects.jpg"

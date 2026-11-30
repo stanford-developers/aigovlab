@@ -43,6 +43,9 @@ USER_AGENT = "aigovlab-website-feed-fetcher (+https://aigovlab.stanford.edu)"
 
 # The newsletter URL lives in _config.yml so the site and this script cannot
 # drift apart. YAML.load_file is enough — the config is plain scalars.
+# The lab's own byline, as Substack shows it — the site title in _config.yml.
+LAB_NAME = YAML.load_file(CONFIG)["title"]
+
 def substack_url
   base = YAML.load_file(CONFIG)["substack_url"]
   abort "No `substack_url` in _config.yml" if base.nil? || base.empty?
@@ -152,9 +155,18 @@ rescue JSON::ParserError
 end
 
 def posts_from(json)
-  JSON.parse(json).first(POST_COUNT).map do |post|
+  # The archive used to answer with a bare array of posts; it now wraps them
+  # as {"posts": [...], "nextCursor": ...}. Accept either.
+  parsed = JSON.parse(json)
+  list = parsed.is_a?(Hash) ? parsed.fetch("posts", []) : parsed
+
+  list.first(POST_COUNT).map do |post|
     source = post["type"] == "restack" ? original_of(post) : post
     names = source.fetch("publishedBylines", []).filter_map { |b| b["name"] }
+    # When the lab's own Substack account is a byline, it always goes last —
+    # "Rob Reich and AI Governance Lab", never the other way round — whatever
+    # order Substack lists it in.
+    names = names.partition { |name| name != LAB_NAME }.flatten
 
     {
       # Keys are ordered the way the template reads them.
