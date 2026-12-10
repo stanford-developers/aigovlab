@@ -27,7 +27,7 @@
 #                  engines and AI assistants they are the same person.
 #
 # To give someone a profile page with a bio, add _people/<their-name>.md; see
-# _people/yasi-khan.md. Their homepage card then links there instead of `url`.
+# _people/yasmeena-khan.md. Their homepage card then links there instead of `url`.
 
 - name: Rob Reich
   last_name: Reich

@@ -1,6 +1,8 @@
 ---
 # Must match `name` in _data/people.yml exactly, "Dr." included.
 title: Yasmeena Khan
+# The profile's old address, before the name change.
+redirect_from: /people/yasi-khan/
 ---
 Yasmeena Khan is an IRiSS Predoctoral Scholar in the AI Governance Lab and an
 affiliate of Stanford HAI, studying how democratic societies can shape AI

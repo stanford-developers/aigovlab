@@ -38,9 +38,14 @@ hero_image: /assets/img/hoover.jpg
 # Graph / Twitter tags that Slack, LinkedIn, and X read for a link preview.
 # `og.jpg` is a 1200x630 crop of the hero photo, the shape those cards use.
 # jekyll-sitemap writes /sitemap.xml. Both ship with the github-pages gem.
+#
+# jekyll-redirect-from forwards an old address to a page's new one: list the
+# old path under `redirect_from` in the page's front matter, as
+# _people/yasmeena-khan.md does, so links already shared keep working.
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 # The homepage's preview reads "AI Governance Lab | Stanford University"; inner
 # pages read "Research | AI Governance Lab". The browser-tab <title> is still
