@@ -22,6 +22,9 @@
 #   portrait       optional 4:5 photo, 640×800, for the profile
 #                  page, which has room to show more than the face. Falls
 #                  back to `photo`.
+#   other_names    optional list of other names the person goes by or has
+#                  published under. Not shown on the page; it tells search
+#                  engines and AI assistants they are the same person.
 #
 # To give someone a profile page with a bio, add _people/<their-name>.md; see
 # _people/yasi-khan.md. Their homepage card then links there instead of `url`.
@@ -60,7 +63,7 @@
   url: https://kavyar314.github.io/
   linkedin: https://www.linkedin.com/in/kavya-ravichandran-46726510b/
 
-- name: Yasi Khan
+- name: Yasmeena Khan
   last_name: Khan
   role: Predoctoral Scholar
   group: members
@@ -68,6 +71,9 @@
   portrait: yasi-khan-portrait.jpg
   url: https://yrkhan.com
   linkedin: https://www.linkedin.com/in/yasmeena-khan/
+  other_names:
+    - Yasmeena Ramani Khan
+    - Yasi Khan
 
 - name: Dominic Zappia
   last_name: Zappia
