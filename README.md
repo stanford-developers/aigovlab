@@ -45,6 +45,10 @@ rather than touching HTML.
 - `_data/nav.yml` — the top-nav tabs
 - `_data/substack.yml` — the latest Substack posts (generated, see below)
 - `index.html`, `research.html`, `teaching.html` — page prose
+- `llms.txt` — a plain-text summary of the site for AI assistants and AI
+  search ([llmstxt.org](https://llmstxt.org)). It fills itself in from the data
+  files above; only its "About" paragraph is written by hand, so update it if
+  the lab's description on the homepage changes
 
 **Edit these to change how it looks:**
 

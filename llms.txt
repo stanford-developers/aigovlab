@@ -1,0 +1,58 @@
+---
+# A plain-text summary of the site for AI assistants and AI search engines,
+# following the llms.txt convention (https://llmstxt.org). Built from the same
+# data files as the pages, so it never needs editing by hand: people, research,
+# teaching, news, and Substack posts all update when their _data file does.
+layout: null
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.description | strip }}
+
+The AI Governance Lab at Stanford University studies how law, policy, and institutions can adapt to rapidly advancing artificial intelligence, and what changes will be necessary in the early years before we enter the post-AGI society. The lab's work is interdisciplinary, drawing on political science, philosophy, law, computer science, and policy. It is affiliated with the Stanford Institute for Human-Centered Artificial Intelligence (HAI) and Stanford Law School. Students, predoctoral and postdoctoral scholars lead their own projects with close mentorship.
+
+The lab is co-directed by {% assign directors = site.data.people | where: "group", "faculty" %}{% for p in directors %}{% if forloop.last and forloop.length > 1 %} and {% elsif forloop.index > 1 %}, {% endif %}{{ p.name }} ({{ p.role }}){% endfor %}.
+
+- Website: {{ site.url }}/
+- Email: {{ site.contact_email }}
+- Newsletter: {{ site.substack_url }}
+
+## People
+{% for group in site.data.people_groups %}
+{%- assign members = site.data.people | where: "group", group.id %}
+{%- unless group.order == "listed" %}{% assign members = members | sort: "last_name" %}{% endunless %}
+{%- for p in members %}
+{%- assign profile = site.people | where: "title", p.name | first %}
+- [{{ p.name }}]({% if profile %}{{ profile.url | absolute_url }}{% else %}{{ p.url | default: site.url }}{% endif %}): {% case group.id %}{% when "faculty" %}Co-Director{% when "staff" %}Staff{% when "members" %}Lab member{% when "alumni" %}Lab alum{% else %}{{ group.heading }}{% endcase %}, {{ p.role }}
+{%- endfor %}
+{%- endfor %}
+
+## Research
+{% for paper in site.data.research %}
+{%- assign link = paper.links.doi | default: paper.links.url | default: paper.links.pdf %}
+- [{{ paper.title }}]({{ link }}): {{ paper.authors | join: ", " }} ({{ paper.year }}){% if paper.venue %}. {{ paper.venue }}{% endif %}{% if paper.details %}, {{ paper.details }}{% endif %}.
+{%- endfor %}
+
+## Teaching
+{% for course in site.data.courses %}
+- [{{ course.title }}]({{ course.url | default: "/teaching.html" | absolute_url }}){% if course.term %}, {{ course.term }}{% endif %}: {{ course.description | strip }}{% if course.instructors %} Taught by {{ course.instructors | join: ", " }}.{% endif %}
+{%- endfor %}
+
+## News
+{% for item in site.data.news limit: 10 %}
+- [{{ item.title }}]({{ item.url }}): {{ item.outlet }}, {{ item.date | date: "%B %Y" }}.{% if item.summary %} {{ item.summary | strip_newlines }}{% endif %}
+{%- endfor %}
+
+## Newsletter
+
+Recent posts from the lab's Substack, {{ site.substack_url }}
+{% for post in site.data.substack %}
+- [{{ post.title }}]({{ post.url }}): {{ post.author }}, {{ post.date | date: "%B %-d, %Y" }}.{% if post.summary %} {{ post.summary }}{% endif %}
+{%- endfor %}
+
+## Pages
+
+- [Home]({{ "/" | absolute_url }}): about the lab, people, news, events, and newsletter
+- [Research]({{ "/research.html" | absolute_url }}): publications and working papers
+- [Teaching]({{ "/teaching.html" | absolute_url }}): courses taught by lab members

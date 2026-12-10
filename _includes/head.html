@@ -47,7 +47,18 @@
     `title` and `description` front matter. `title=false` keeps the <title>
     above: the plugin's own separator is a fixed " | ".
   {%- endcomment -%}
-  {% seo title=false %}
+  {%- comment -%}
+    On the homepage, profile pages, and Research, the plugin's JSON-LD is cut
+    off and _includes/structured-data.html supplies a fuller one; see there.
+  {%- endcomment -%}
+  {%- capture seo_tags %}{% seo title=false %}{% endcapture %}
+  {%- if page.nav == 'home' or page.nav == 'research' or page.collection == 'people' %}
+  {{ seo_tags | split: '<script type="application/ld+json">' | first | strip }}
+<!-- End Jekyll SEO tag -->
+  {%- include structured-data.html %}
+  {%- else %}
+  {{ seo_tags | strip }}
+  {%- endif %}
   {%- comment -%}
     The hero photo is a CSS background, which the browser would otherwise not
     discover until the stylesheet has loaded — and it is the biggest thing on
