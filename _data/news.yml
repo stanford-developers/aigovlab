@@ -19,6 +19,12 @@
 #   summary: "What the story means for the lab."
 #   url: "https://example.com/story"
 
+- date: 2026-12-09
+  outlet: "Stanford Report"
+  title: "Preparing students to adapt and lead in the AI era"
+  summary: "Stanford Report profiles CS283, Governing Artificial Intelligence, taught by Co-Directors Rob Reich and Nate Persily, with Anka Reuel. The course explores the largest outstanding questions in artificial intelligence, and works to inspire “a new kind of thinker, one who is adept and agile across the fields of law, technology, and society.”"
+  url: "https://news.stanford.edu/stories/2026/12/ai-governance-students-class"
+
 - date: 2026-11-18
   outlet: "Office of Governor Gavin Newsom"
   title: "California Expert Panel Report: Recommendations for Legislative Enhancements to California’s AI Safety Laws"
