@@ -3,8 +3,14 @@
 #
 #   ruby script/update-substack.rb
 #
-# Last fetched 2026-11-30.
+# Last fetched 2026-12-10.
 ---
+- title: Governing the AI Buildout
+  url: https://aigovlab.substack.com/p/governing-the-ai-buildout
+  date: '2026-12-07'
+  summary: 'Adapted from Stanford CS283: Governing AI | Week Five, Fall 2026'
+  author: AI Governance Lab
+  image: "/assets/img/substack/governing-the-ai-buildout.jpg"
 - title: Privacy is about context, not secrets.
   url: https://aigovlab.substack.com/p/privacy-is-about-context-not-secrets
   date: '2026-11-30'
@@ -29,9 +35,3 @@
   summary: 'Adapted from Stanford CS283: Governing AI | Week Three, Fall 2026'
   author: Anka Reuel and Rob Reich
   image: "/assets/img/substack/ai-evaluations-you-cant-easily-govern.jpg"
-- title: AI Agents and New Governance Challenges
-  url: https://ankareuel.substack.com/p/ai-agents-and-new-governance-challenges
-  date: '2026-10-09'
-  summary: 'Adapted from Stanford CS283: Governing AI | Week Two, Fall 2026'
-  author: Anka Reuel and Rob Reich
-  image: "/assets/img/substack/ai-agents-and-new-governance-challenges.jpg"
