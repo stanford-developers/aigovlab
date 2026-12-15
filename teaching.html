@@ -19,8 +19,11 @@ description: >-
       <p class="course-meta">{{ course.term | escape }}</p>
       {%- endif %}
       {%- include course-staff.html label="Instructors" names=course.instructors %}
-      {%- include course-staff.html label="Co-Head CAs" names=course.head_cas %}
-      {%- include course-staff.html label="CAs" names=course.cas %}
+      {%- if course.head_cas.size == 1 %}{% assign head_ca_label = "Head CA" %}{% else %}{% assign head_ca_label = "Co-Head CAs" %}{% endif %}
+      {%- include course-staff.html label=head_ca_label names=course.head_cas %}
+      {%- assign ca_label = course.cas_label | default: "CAs" %}
+      {%- include course-staff.html label=ca_label names=course.cas %}
+      {%- include course-staff.html label="Course Managers" names=course.course_managers %}
       <p class="course-description">{{ course.description | strip_newlines | escape }}</p>
       <p class="course-link">
         <a href="{{ course.url }}" target="_blank" rel="noopener">{{ course.link_text | default: "Course site" | escape }} &raquo;</a>

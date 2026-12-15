@@ -3,8 +3,11 @@
 #   title       course number and name
 #   term        when it runs, e.g. "Autumn 2026" — optional
 #   instructors list of names — optional
-#   head_cas    list of co-head CAs — optional
+#   head_cas    list of head CAs — optional; labelled "Head CA" when there is
+#               one and "Co-Head CAs" when there are more
 #   cas         list of course assistants — optional
+#   cas_label   what to call them, e.g. "TAs"; defaults to "CAs"
+#   course_managers  list of course managers, shown after the CAs — optional
 #
 # Names on the instructors, head_cas, and cas lines are bolded automatically
 # when they match a `name` in _data/people.yml, so spell lab members exactly as
@@ -12,6 +15,28 @@
 #   description one or two plain sentences
 #   url         the course site
 #   link_text   the link's wording; defaults to "Course site"
+
+- title: "CS182: Ethics, Public Policy, and Technological Change"
+  instructors:
+    - "Rob Reich"
+    - "Mehran Sahami"
+    - "Dan Ho"
+  head_cas:
+    - "Dr. Roberta Fischli"
+  cas_label: "TAs"
+  cas:
+    - "Orane Steffan"
+    - "Yifei Cheng"
+    - "Tia Vasudeva"
+    - "Samantha Bennett"
+  course_managers:
+    - "Yasmeena Khan"
+    - "Dominic Zappia"
+  description: >-
+    A course on the ethical and policy questions raised by technological
+    change, and how to address them.
+  url: "https://cs182.stanford.edu"
+  link_text: "Course site"
 
 - title: "CS283: Governing Artificial Intelligence — Law, Policy, and Institutions"
   instructors:
