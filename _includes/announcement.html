@@ -16,7 +16,12 @@
   (function () {
     var hide = false;
     {%- if a.expires %}
-    if (new Date().toISOString().slice(0, 10) > "{{ expires }}") hide = true;
+    // Compared in Pacific time (en-CA formats as YYYY-MM-DD), so the banner
+    // stays up through the whole last day rather than until midnight UTC.
+    try {
+      var today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+      if (today > "{{ expires }}") hide = true;
+    } catch (e) {}
     {%- endif %}
     try {
       if (localStorage.getItem("announcement-dismissed") === "{{ a.id }}") hide = true;

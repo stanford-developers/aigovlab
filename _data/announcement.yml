@@ -10,9 +10,9 @@
 # filled".
 active: true
 id: policy-fellows-2027
-text: "We're hiring Policy Fellows for 2027: one-year, full-time positions to help lead our policy work."
+text: "We're hiring Policy Fellows for 2027: one-year, full-time positions to help lead our policy work. Apply by December 21."
 # A link starting with # stays on the page (here, the News item with that id);
 # anything else opens in a new tab.
 link_text: "Read more and apply"
 url: "#policy-fellows-2027"
-# expires: 2027-03-01
+expires: 2026-12-21
