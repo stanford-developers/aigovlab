@@ -1659,3 +1659,117 @@ footer {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Announcement banner ----------
+   Homepage only, above the sticky nav; it scrolls away rather than sticking.
+   Content in _data/announcement.yml. `announcement-hidden` on <html> is set
+   pre-paint for visitors who already dismissed it. */
+
+.announcement {
+  --announce-bg: var(--cardinal);
+  --announce-ink: #ffffff;
+  background: var(--announce-bg);
+  color: var(--announce-ink);
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.25s ease;
+}
+
+:root[data-theme="dark"] .announcement {
+  --announce-bg: var(--cardinal-tint);
+  --announce-ink: var(--ink);
+}
+
+.announcement-hidden .announcement {
+  display: none;
+}
+
+.announcement.is-closing {
+  grid-template-rows: 0fr;
+}
+
+.announcement-inner {
+  overflow: hidden;
+  min-height: 0;
+  max-width: 1140px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 0.5rem 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.announcement-text {
+  flex: 1;
+  margin: 0;
+  padding: 0.6rem 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.announcement-text a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  margin-left: 0.35em;
+  white-space: nowrap;
+}
+
+:root[data-theme="dark"] .announcement-text a {
+  color: var(--cardinal);
+}
+
+.announcement-text a:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
+.announcement :focus-visible {
+  outline-color: currentColor;
+  outline-offset: 2px;
+}
+
+.announcement-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.announcement-close:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme="dark"] .announcement-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 640px) {
+  .announcement-inner {
+    padding-left: 1rem;
+    align-items: flex-start;
+  }
+  .announcement-text {
+    text-align: left;
+    font-size: 0.88rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement {
+    transition: none;
+  }
+}

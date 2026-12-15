@@ -120,3 +120,27 @@
 
   sections.forEach(function (section) { observer.observe(section); });
 })();
+
+// --- Announcement banner ---
+// The × stores the banner's id so it stays closed on later visits; a new id in
+// _data/announcement.yml brings it back. The strip collapses, then is removed.
+(function () {
+  var bar = document.getElementById('announcement');
+  if (!bar) return;
+  var btn = bar.querySelector('.announcement-close');
+
+  btn.addEventListener('click', function () {
+    try {
+      localStorage.setItem('announcement-dismissed', bar.getAttribute('data-id'));
+    } catch (e) {}
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function done() {
+      bar.remove();
+      document.getElementById('logo').focus();
+    }
+    if (reduce) return done();
+    bar.addEventListener('transitionend', done, { once: true });
+    bar.classList.add('is-closing');
+  });
+})();

@@ -99,7 +99,7 @@ title: AI Governance Lab
     {%- if site.data.news.size > 0 %}
     <ul class="news-list">
       {%- for item in site.data.news %}
-      <li class="news-item">
+      <li class="news-item"{% if item.id %} id="{{ item.id }}"{% endif %}>
         <p class="news-date">
           <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %Y" }}</time>
         </p>

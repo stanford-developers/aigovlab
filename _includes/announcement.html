@@ -1,0 +1,39 @@
+{%- comment -%}
+  Dismissible banner, homepage only. Content and on/off live in
+  _data/announcement.yml. Whether it shows is decided in three places, so it
+  never flashes in and back out:
+    1. Build time: skipped if inactive or past `expires`.
+    2. Pre-paint: the inline script below adds `announcement-hidden` to <html>
+       if this visitor already dismissed this id, or `expires` has passed.
+    3. Click: theme.js stores the dismissal and collapses the strip.
+{%- endcomment -%}
+{%- assign a = site.data.announcement -%}
+{%- if a and a.active -%}
+{%- assign today = site.time | date: '%Y-%m-%d' -%}
+{%- assign expires = a.expires | date: '%Y-%m-%d' -%}
+{%- if a.expires == nil or expires >= today -%}
+<script>
+  (function () {
+    var hide = false;
+    {%- if a.expires %}
+    if (new Date().toISOString().slice(0, 10) > "{{ expires }}") hide = true;
+    {%- endif %}
+    try {
+      if (localStorage.getItem("announcement-dismissed") === "{{ a.id }}") hide = true;
+    } catch (e) {}
+    if (hide) document.documentElement.classList.add("announcement-hidden");
+  })();
+</script>
+<aside class="announcement" id="announcement" data-id="{{ a.id }}" aria-label="Announcement">
+  <div class="announcement-inner">
+    <p class="announcement-text">
+      {{ a.text }}
+      <a href="{{ a.url }}"{% unless a.url contains '#' %} target="_blank" rel="noopener"{% endunless %}>{{ a.link_text }}</a>
+    </p>
+    <button type="button" class="announcement-close" aria-label="Dismiss announcement">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+    </button>
+  </div>
+</aside>
+{%- endif -%}
+{%- endif -%}

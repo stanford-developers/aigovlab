@@ -1,0 +1,18 @@
+# The dismissible banner above the nav on the homepage.
+#
+# To retire it, set `active: false`. To post a new one, replace the text and
+# link AND change `id`: a visitor's dismissal is remembered against the id, so
+# a new id makes the banner show again for people who closed the old one.
+#
+# `expires` is optional (YYYY-MM-DD). When set, the banner is left out of builds
+# after that date and also hidden in the browser from that date on, since the
+# site only rebuilds when something is pushed. Leave it out for "open until
+# filled".
+active: true
+id: policy-fellows-2027
+text: "We're hiring Policy Fellows for 2027: one-year, full-time positions to help lead our policy work."
+# A link starting with # stays on the page (here, the News item with that id);
+# anything else opens in a new tab.
+link_text: "Read more and apply"
+url: "#policy-fellows-2027"
+# expires: 2027-03-01

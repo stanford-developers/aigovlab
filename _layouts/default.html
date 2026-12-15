@@ -9,6 +9,7 @@
 {%- include head.html %}
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  {%- if page.nav == 'home' %}{% include announcement.html %}{% endif %}
   {%- include nav.html %}
 
   <main id="main">

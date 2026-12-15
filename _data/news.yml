@@ -10,6 +10,7 @@
 #   url      where it links to
 #   more_url, more_label   a second link after the summary — optional
 #   quote, quote_by        a pull quote shown under the summary — optional
+#   id       an anchor, so /#<id> links straight to the item — optional
 #
 # Copy this shape:
 #
@@ -18,6 +19,15 @@
 #   title: "The headline of the story"
 #   summary: "What the story means for the lab."
 #   url: "https://example.com/story"
+
+- date: 2026-12-15
+  id: policy-fellows-2027
+  outlet: "AI Governance Lab"
+  title: "We’re hiring Policy Fellows for 2027"
+  summary: "Over the next two years, we seek to shape the policy debate at the state, federal, and global level. In 2027 we will hold a large conference on A Policy Portfolio for the AI Transition. We are now hiring for several Policy Fellows to join us and help lead this work. The fellows will be essential members of our small team. These are one-year, full-time positions for 2027 that we hope to fill quickly in the new year."
+  url: "https://careersearch.stanford.edu/hcmUI/CandidateExperience/en/sites/Stanford/job/201981"
+  more_url: "https://careersearch.stanford.edu/hcmUI/CandidateExperience/en/sites/Stanford/job/201981"
+  more_label: "Apply here"
 
 - date: 2026-12-09
   outlet: "Aspen Institute and Persona"
