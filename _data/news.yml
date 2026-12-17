@@ -32,8 +32,10 @@
 - date: 2026-12-09
   outlet: "Aspen Institute and Persona"
   title: "Rob Reich and Peter Singer on Ethics After AGI"
-  summary: "The Aspen Institute’s Philosophy & Society program and Persona publication hosted Co-Director Rob Reich and philosopher Peter Singer for a conversation about ethics after AGI on December 9, 2026. Video to follow shortly."
+  summary: "The Aspen Institute’s Philosophy & Society program and Persona publication hosted Co-Director Rob Reich and philosopher Peter Singer for a conversation about ethics after AGI on December 9, 2026."
   url: "https://personamedia.substack.com/p/event-ethics-after-agi-a-conversation"
+  more_url: "https://personamedia.substack.com/p/video-ethics-after-agi-a-conversation"
+  more_label: "Watch the video"
 
 - date: 2026-12-09
   outlet: "Stanford Report"
