@@ -156,6 +156,8 @@ button; leave out the ones that don't apply.
 
 Copy a block in `_data/news.yml`. Newest first. `summary` is optional — use it
 to say why the item matters to the lab when the headline doesn't mention us.
+Add `pinned: true` to keep an item at the top of the list, set as a featured lead,
+while leaving it in date order in the file.
 
 ```yaml
 - date: 2026-08-14

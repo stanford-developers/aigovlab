@@ -815,6 +815,42 @@ a.person-card:hover .avatar {
   white-space: nowrap;
 }
 
+/* A pinned item is the lead story: a heavy cardinal rule in place of the
+   hairline, on the alternate paper, with the headline set in the display
+   face. The panel runs past the list's edges by its own padding, so its text
+   stays aligned with the items below. */
+.news-item.is-pinned {
+  --bleed: 1.25rem;
+  margin: -1px calc(-1 * var(--bleed)) 0;
+  padding: 1.4rem var(--bleed) 1.6rem;
+  border-top: 3px solid var(--cardinal);
+  border-bottom: 0;
+  background: var(--paper-alt);
+}
+
+.news-featured {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--cardinal);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.is-pinned .news-body > a:first-child {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.is-pinned .news-quote {
+  font-size: 1.1rem;
+  border-left-color: var(--cardinal);
+}
+
 /* ---------- Events ---------- */
 
 /* One mark stands for a host everywhere it appears: in the key, under a day
@@ -1614,6 +1650,19 @@ footer {
   .news-item {
     grid-template-columns: 1fr;
     gap: 0.2rem;
+  }
+
+  .news-item.is-pinned {
+    --bleed: 1rem;
+  }
+
+  .news-featured {
+    display: inline;
+    margin: 0 0.4rem 0 0;
+  }
+
+  .is-pinned .news-body > a:first-child {
+    font-size: 1.3rem;
   }
 
   .event-cal.is-quiet {

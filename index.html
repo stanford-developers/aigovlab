@@ -95,12 +95,19 @@ title: AI Governance Lab
 <section id="news" class="band">
   <div class="wrap">
     <h2 class="section-heading">News</h2>
-    {%- comment -%} Items live in _data/news.yml, newest first. {%- endcomment -%}
+    {%- comment -%}
+      Items live in _data/news.yml, newest first. Items with `pinned: true`
+      move to the top of the list, in file order, ahead of everything else.
+    {%- endcomment -%}
     {%- if site.data.news.size > 0 %}
+    {%- assign pinned_news = site.data.news | where: "pinned", true %}
+    {%- assign other_news = site.data.news | where_exp: "item", "item.pinned != true" %}
+    {%- assign news_items = pinned_news | concat: other_news %}
     <ul class="news-list">
-      {%- for item in site.data.news %}
-      <li class="news-item"{% if item.id %} id="{{ item.id }}"{% endif %}>
+      {%- for item in news_items %}
+      <li class="news-item{% if item.pinned %} is-pinned{% endif %}"{% if item.id %} id="{{ item.id }}"{% endif %}>
         <p class="news-date">
+          {%- if item.pinned %}<span class="news-featured">Featured</span>{% endif %}
           <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %Y" }}</time>
         </p>
         <p class="news-body">
