@@ -38,6 +38,9 @@
   url: "https://personamedia.substack.com/p/event-ethics-after-agi-a-conversation"
   more_url: "https://personamedia.substack.com/p/video-ethics-after-agi-a-conversation"
   more_label: "Watch the video"
+  image: "/assets/img/rob-reich-singer.jpg"
+  image_alt: "Rob Reich, center, in conversation with Peter Singer, right, on stage at Ethics After AGI"
+  image_play: true
 
 - date: 2026-12-09
   outlet: "Stanford Report"

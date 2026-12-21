@@ -105,7 +105,7 @@ title: AI Governance Lab
     {%- assign news_items = pinned_news | concat: other_news %}
     <ul class="news-list">
       {%- for item in news_items %}
-      <li class="news-item{% if item.pinned %} is-pinned{% endif %}"{% if item.id %} id="{{ item.id }}"{% endif %}>
+      <li class="news-item{% if item.pinned %} is-pinned{% endif %}{% if item.image %} has-image{% endif %}"{% if item.id %} id="{{ item.id }}"{% endif %}>
         <p class="news-date">
           {%- if item.pinned %}<span class="news-featured">Featured</span>{% endif %}
           <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %Y" }}</time>
@@ -116,6 +116,17 @@ title: AI Governance Lab
           {%- if item.summary or item.more_url %}<span class="news-summary">{{ item.summary | strip_newlines | escape }}{% if item.more_url %} <a href="{{ item.more_url }}" target="_blank" rel="noopener">{{ item.more_label | default: "Read more" | escape }}</a>.{% endif %}</span>{% endif %}
           {%- if item.quote %}<span class="news-quote">“{{ item.quote | strip_newlines | escape }}”{% if item.quote_by %} <span class="news-quote-by">— {{ item.quote_by | escape }}</span>{% endif %}</span>{% endif %}
         </p>
+        {%- if item.image %}
+        {%- comment -%}
+          The photo links where the item's secondary link goes (the video, for
+          an event), falling back to the headline's link. `image_play: true`
+          adds a play mark so the photo reads as a way into the video.
+        {%- endcomment -%}
+        {%- assign image_href = item.more_url | default: item.url %}
+        <a class="news-image{% if item.image_play %} is-play{% endif %}" href="{{ image_href }}"{% unless image_href contains '#' %} target="_blank" rel="noopener"{% endunless %}>
+          <img src="{{ item.image | relative_url }}" alt="{% if item.more_url %}{{ item.more_label | default: 'Read more' | escape }}: {% endif %}{{ item.image_alt | escape }}" loading="lazy" width="1200" height="800" />
+        </a>
+        {%- endif %}
       </li>
       {%- endfor %}
     </ul>
